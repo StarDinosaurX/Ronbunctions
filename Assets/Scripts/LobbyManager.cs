@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -20,6 +21,9 @@ public class LobbyManager : NetworkBehaviour
     public Dictionary<ulong, PlayerInfo> players { get; private set; } = new(); // mapping of player IDs to player info
     public ulong host { get; private set; } // ID of the current host
 
+
+    public static event Action lobbyUpdate;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -35,13 +39,17 @@ public class LobbyManager : NetworkBehaviour
         NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
         NetworkManager.Singleton.OnClientDisconnectCallback += ClientDisconnected;
 
+        NetworkManager.Singleton.OnServerStarted += () =>
+        {
+            NetworkManager.Singleton.OnServerStopped += RelayManager.LeaveRelay;
+        };
+
         RelayManager.joinedLobby += () =>
         {
             if (!IsHost)
             {
                 NetworkManager.Singleton.OnClientConnectedCallback -= ClientConnected;
                 NetworkManager.Singleton.OnClientDisconnectCallback -= ClientDisconnected;
-                NetworkManager.Singleton.OnServerStopped += RelayManager.LeaveRelay;
             }
         };
         RelayManager.leftLobby += () =>
@@ -50,9 +58,10 @@ public class LobbyManager : NetworkBehaviour
             {
                 NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
                 NetworkManager.Singleton.OnClientDisconnectCallback += ClientDisconnected;
-                NetworkManager.Singleton.OnServerStopped -= RelayManager.LeaveRelay;
             }
+            NetworkManager.Singleton.OnServerStopped -= RelayManager.LeaveRelay;
             players = new();
+            LobbyManager.lobbyUpdate?.Invoke();
         };
     }
 
@@ -64,8 +73,10 @@ public class LobbyManager : NetworkBehaviour
         if (players.Count == 0) host = ClientId;
 
         // create default client info
-        PlayerInfo playerInfo = new(); 
-        playerInfo.name = "Player " + ClientId;
+        PlayerInfo playerInfo = new()
+        {
+            name = "Player " + ClientId
+        };
 
         // update new client with old client info
         ClientRpcParams rpcParams = new ClientRpcParams
@@ -101,10 +112,11 @@ public class LobbyManager : NetworkBehaviour
     private void PlayerInfoUpdateClientRPC(ulong ClientId, PlayerInfo info)
     {
         players[ClientId] = info;
+        LobbyManager.lobbyUpdate?.Invoke();
     }
 
-    [ServerRpc]
-    public void UpdateServerInfoServerRPC(PlayerInfo info, ServerRpcParams rpcParams = default)
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void UpdateServerInfoServerRPC(PlayerInfo info, RpcParams rpcParams = default)
     {
         Debug.Log("request to change info from Id: " + rpcParams.Receive.SenderClientId);
 
@@ -115,6 +127,7 @@ public class LobbyManager : NetworkBehaviour
 
     private void ClientDisconnected(ulong ClientId)
     {
+        if (ClientId == NetworkManager.Singleton.LocalClientId) return;
         Debug.Log("Connection ended with Id: " + ClientId);
         PlayerRemoveClientRPC(ClientId);
     }
@@ -123,5 +136,6 @@ public class LobbyManager : NetworkBehaviour
     private void PlayerRemoveClientRPC(ulong ClientId)
     {
         if (players.ContainsKey(ClientId)) players.Remove(ClientId);
+        LobbyManager.lobbyUpdate?.Invoke();
     }
 }
