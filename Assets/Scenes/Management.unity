@@ -448,6 +448,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
       objectReference: {fileID: 672952179}
+    - target: {fileID: 2838856147467607721, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
+      propertyPath: m_SortingOrder
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 6936012877068278687, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
       propertyPath: m_Pivot.x
       value: 0

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7870047202414533343}
   - component: {fileID: 1187494130370647912}
   - component: {fileID: 1782957330756044948}
+  - component: {fileID: 6400397906993891302}
   m_Layer: 0
   m_Name: GeneralManager
   m_TagString: Untagged
@@ -46,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 792792135
+  GlobalObjectIdHash: 1803087656
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -84,4 +85,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3a4a38b2f1853847b48bf46649697ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RelayManager
+  ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &6400397906993891302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4324668531602042071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aff8da86b7bd664b84bc9fc26a24b01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
   ShowTopMostFoldoutHeaderGroup: 1
