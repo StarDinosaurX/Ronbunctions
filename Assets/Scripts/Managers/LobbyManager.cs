@@ -39,10 +39,6 @@ public class LobbyManager : NetworkBehaviour
         NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
         NetworkManager.Singleton.OnClientDisconnectCallback += ClientDisconnected;
 
-        NetworkManager.Singleton.OnServerStarted += () =>
-        {
-            NetworkManager.Singleton.OnServerStopped += RelayManager.LeaveRelay;
-        };
 
         RelayManager.joinedLobby += () =>
         {
@@ -50,6 +46,7 @@ public class LobbyManager : NetworkBehaviour
             {
                 NetworkManager.Singleton.OnClientConnectedCallback -= ClientConnected;
                 NetworkManager.Singleton.OnClientDisconnectCallback -= ClientDisconnected;
+                NetworkManager.Singleton.OnClientDisconnectCallback += ClientLeft;
             }
         };
         RelayManager.leftLobby += () =>
@@ -58,8 +55,8 @@ public class LobbyManager : NetworkBehaviour
             {
                 NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
                 NetworkManager.Singleton.OnClientDisconnectCallback += ClientDisconnected;
+                NetworkManager.Singleton.OnClientDisconnectCallback -= ClientLeft;
             }
-            NetworkManager.Singleton.OnServerStopped -= RelayManager.LeaveRelay;
             players = new();
             LobbyManager.lobbyUpdate?.Invoke();
         };
@@ -105,7 +102,7 @@ public class LobbyManager : NetworkBehaviour
     [ClientRpc]
     private void RecieveHostInfoClientRPC(ulong HostId, ClientRpcParams rpcParams = default)
     {
-        host = host;
+        host = HostId;
     }
 
     [ClientRpc]
@@ -127,7 +124,11 @@ public class LobbyManager : NetworkBehaviour
 
     private void ClientDisconnected(ulong ClientId)
     {
-        if (ClientId == NetworkManager.Singleton.LocalClientId) return;
+        if (ClientId == NetworkManager.Singleton.LocalClientId)
+        {
+            Debug.Log("I have disconnected");
+            return;
+        }
         Debug.Log("Connection ended with Id: " + ClientId);
         PlayerRemoveClientRPC(ClientId);
     }
@@ -135,7 +136,16 @@ public class LobbyManager : NetworkBehaviour
     [ClientRpc]
     private void PlayerRemoveClientRPC(ulong ClientId)
     {
+
         if (players.ContainsKey(ClientId)) players.Remove(ClientId);
         LobbyManager.lobbyUpdate?.Invoke();
+    }
+
+    private void ClientLeft(ulong ClientId)
+    {
+        if (ClientId == NetworkManager.Singleton.LocalClientId)
+        {
+            RelayManager.LeaveRelay();
+        }
     }
 }

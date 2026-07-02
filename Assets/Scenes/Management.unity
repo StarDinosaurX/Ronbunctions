@@ -211,11 +211,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &672952179 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 762170310731794273, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-  m_PrefabInstance: {fileID: 3117705375449916242}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1235418865
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,13 +439,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: LobbyUI
       objectReference: {fileID: 0}
-    - target: {fileID: 2653325323934541830, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
-      value: 
-      objectReference: {fileID: 672952179}
-    - target: {fileID: 2838856147467607721, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-      propertyPath: m_SortingOrder
-      value: 100
+    - target: {fileID: 6804455553721188982, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6936012877068278687, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
       propertyPath: m_Pivot.x

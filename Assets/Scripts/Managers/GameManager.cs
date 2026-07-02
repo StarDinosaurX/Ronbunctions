@@ -9,6 +9,8 @@ public class GameManager : NetworkBehaviour
 
     private string currentGame;
 
+    private const string SELECTION_SCENE = "SelectionScreen";
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -22,7 +24,7 @@ public class GameManager : NetworkBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentGame = "SelectionScreen";
+        currentGame = SELECTION_SCENE;
 
         NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
 
@@ -36,7 +38,6 @@ public class GameManager : NetworkBehaviour
         };
         RelayManager.leftLobby += () =>
         {
-            //SceneManager.LoadScene("Management");
             if (!IsHost)
             {
                 NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
