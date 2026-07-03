@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -7,9 +8,11 @@ public class GameManager : NetworkBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    private string currentGame;
-
     private const string SELECTION_SCENE = "SelectionScreen";
+    private const string STARTING_SCENE = "Management";
+
+
+    public static event Action SceneChange;
 
     private void Awake()
     {
@@ -24,55 +27,24 @@ public class GameManager : NetworkBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentGame = SELECTION_SCENE;
-
-        NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
-
         RelayManager.joinedLobby += () =>
         {
-            //SceneManager.LoadScene(currentGame);
-            if (!IsHost)
-            {
-                NetworkManager.Singleton.OnClientConnectedCallback -= ClientConnected;
-            }
+            LoadGame(SELECTION_SCENE);
         };
         RelayManager.leftLobby += () =>
         {
-            if (!IsHost)
-            {
-                NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
-            }
+            SceneManager.LoadScene(STARTING_SCENE);
         };
-    }
-
-    private void ClientConnected(ulong ClientId)
-    {
-
-        ClientRpcParams rpcParams = new ClientRpcParams
-        {
-            Send = new ClientRpcSendParams
-            {
-                TargetClientIds = new ulong[] { ClientId }
-            }
-        };
-        SyncGameClientRPC(currentGame, rpcParams);
-    }
-
-    [ClientRpc]
-    private void SyncGameClientRPC(string currGame, ClientRpcParams rpcParams = default)
-    {
-        SceneManager.LoadScene(currGame);
     }
 
     public static void LoadGame(string gameName)
     {
-        GameManager.Instance.LoadGameClientRPC(gameName);
+        Instance.InstancedLoadGame(gameName);
     }
 
-    [ClientRpc]
-    private void LoadGameClientRPC(string gameName)
+    public void InstancedLoadGame(string gameName)
     {
-        SceneManager.LoadScene(gameName);
+        if (!IsHost) return;
+        NetworkManager.Singleton.SceneManager.LoadScene(gameName, LoadSceneMode.Single);
     }
-
 }

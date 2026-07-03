@@ -24,6 +24,10 @@ public class LobbyManager : NetworkBehaviour
 
     public static event Action lobbyUpdate;
 
+    public static event Action<ulong> PlayerJoined;
+    public static event Action<ulong> PlayerDisconected;
+
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -39,6 +43,7 @@ public class LobbyManager : NetworkBehaviour
         NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
         NetworkManager.Singleton.OnClientDisconnectCallback += ClientDisconnected;
 
+        GameManager.SceneChange += HostOnlyUIUpdate;
 
         RelayManager.joinedLobby += () =>
         {
@@ -48,6 +53,7 @@ public class LobbyManager : NetworkBehaviour
                 NetworkManager.Singleton.OnClientDisconnectCallback -= ClientDisconnected;
                 NetworkManager.Singleton.OnClientDisconnectCallback += ClientLeft;
             }
+            HostOnlyUIUpdate();
         };
         RelayManager.leftLobby += () =>
         {
@@ -59,6 +65,7 @@ public class LobbyManager : NetworkBehaviour
             }
             players = new();
             LobbyManager.lobbyUpdate?.Invoke();
+            HostOnlyUIUpdate();
         };
     }
 
@@ -109,6 +116,7 @@ public class LobbyManager : NetworkBehaviour
     private void PlayerInfoUpdateClientRPC(ulong ClientId, PlayerInfo info)
     {
         players[ClientId] = info;
+        LobbyManager.PlayerJoined?.Invoke(ClientId);
         LobbyManager.lobbyUpdate?.Invoke();
     }
 
@@ -136,7 +144,7 @@ public class LobbyManager : NetworkBehaviour
     [ClientRpc]
     private void PlayerRemoveClientRPC(ulong ClientId)
     {
-
+        LobbyManager.PlayerDisconected?.Invoke(ClientId);
         if (players.ContainsKey(ClientId)) players.Remove(ClientId);
         LobbyManager.lobbyUpdate?.Invoke();
     }
@@ -146,6 +154,14 @@ public class LobbyManager : NetworkBehaviour
         if (ClientId == NetworkManager.Singleton.LocalClientId)
         {
             RelayManager.LeaveRelay();
+        }
+    }
+
+    public void HostOnlyUIUpdate()
+    {
+        foreach( GameObject obj in GameObject.FindGameObjectsWithTag("HostOnly"))
+        {
+            obj.SetActive(IsHost);
         }
     }
 }

@@ -2088,7 +2088,7 @@ GameObject:
   - component: {fileID: 9040648032984910885}
   m_Layer: 5
   m_Name: HostInfo
-  m_TagString: Untagged
+  m_TagString: HostOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
