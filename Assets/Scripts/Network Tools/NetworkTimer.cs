@@ -53,7 +53,6 @@ public class NetworkTimer : NetworkBehaviour
     public void SetTimer(float time)
     {
         if (!IsHost) return;
-        isRunning = false;
         ServerTimer = time;
         Timer.Value = (int)time;
     }

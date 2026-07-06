@@ -1,9 +1,12 @@
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEditor.PackageManager;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class Game1System : NetworkBehaviour
 {
@@ -24,6 +27,9 @@ public class Game1System : NetworkBehaviour
 
     [SerializeField] private float time;
 
+    public UnityEvent StartedGame;
+    public UnityEvent EndedGame;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -40,6 +46,11 @@ public class Game1System : NetworkBehaviour
         Choices = new();
         playerChoice = new();
     }
+    
+    public void SetTime(float newTime)
+    {
+        time = newTime;
+    }
 
     public void StartGame()
     {
@@ -47,6 +58,8 @@ public class Game1System : NetworkBehaviour
         if (!IsHost) return; // any code after will only be run by the host of the game
 
         InstantiatePlayers();
+
+        GameStartedClientRPC();
 
         LobbyManager.PlayerJoined += HandleJoin; // HandleJoin gets called when a new player joins the game
 
@@ -57,6 +70,33 @@ public class Game1System : NetworkBehaviour
         Timer.SetTimer(time);
         Timer.StartTimer(true);
         Timer.RunOut += showChoices;
+
+    }
+
+    public void ContinueGame()
+    {
+        GameStartedClientRPC();
+
+        foreach (NetworkObject obj in Choices.Values)
+        {
+            obj.Despawn();
+        }
+        Choices.Clear();
+        foreach (ulong ClientId in playerStats.Keys)
+        {
+            MakeChoice(ClientId, -1);
+        }
+
+        SetupBtns();
+
+        Timer.SetTimer(time);
+        Timer.StartTimer(true);
+    }
+
+    [ClientRpc]
+    private void GameStartedClientRPC()
+    {
+        StartedGame.Invoke();
     }
 
     private void InstantiatePlayers()
@@ -101,7 +141,7 @@ public class Game1System : NetworkBehaviour
         int i = 0;
         foreach(ulong Client in playerStats.Keys)
         {
-            int randnum = Random.Range(0, dartsPrefabs.Count);
+            int randnum = UnityEngine.Random.Range(0, dartsPrefabs.Count);
             NetworkObject obj = SpwnObjForClient(dartsPrefabs[randnum], LobbyManager.Instance.host, dartsGrid);
             Choices.Add(i, obj);
             obj.GetComponent<Darts>().setIndex(i);
@@ -111,15 +151,44 @@ public class Game1System : NetworkBehaviour
 
     private void showChoices()
     {
+        Dictionary<int, List<ulong>> pairedChoices = new();
         foreach(ulong Client in playerChoice.Keys)
         {
             if (playerChoice[Client] == -1) continue;
             Choices[playerChoice[Client]].GetComponent<Darts>().placeNameClientRPC(LobbyManager.Instance.players[Client].name);
+            if (!pairedChoices.ContainsKey(playerChoice[Client]))
+            {
+                pairedChoices.Add(playerChoice[Client], new());
+            }
+            pairedChoices[playerChoice[Client]].Add(Client);
         }
+
+        foreach(int index in pairedChoices.Keys)
+        {
+            int pointsToAdd = Choices[index].GetComponent<Darts>().boardValue;
+            if (pairedChoices[index].Count == 1)
+            {
+                playerStats[pairedChoices[index][0]].GetComponent<PlayerStats>().AddPoints(pointsToAdd);
+            }
+            else if (pairedChoices[index].Count > 2)
+            {
+                foreach(ulong ClientId in pairedChoices[index])
+                {
+                    playerStats[ClientId].GetComponent<PlayerStats>().AddPoints(-pointsToAdd);
+                }
+            }
+        }
+        GameEndedClientRPC();
         Timer.SetTimer(0.0f);
     }
 
-    private void OnDestroy()
+    [ClientRpc]
+    private void GameEndedClientRPC()
+    {
+        EndedGame.Invoke();
+    }
+
+    new private void OnDestroy()
     {
         playerStats.Clear();
     }
