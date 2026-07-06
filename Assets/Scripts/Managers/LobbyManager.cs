@@ -97,7 +97,8 @@ public class LobbyManager : NetworkBehaviour
         RecieveHostInfoClientRPC(host, rpcParams);
 
         // update new client info for all clients
-        PlayerInfoUpdateClientRPC(ClientId, playerInfo);
+
+        PlayerInfoUpdateClientRPC(ClientId, true, playerInfo);
     }
 
     [ClientRpc]
@@ -113,10 +114,10 @@ public class LobbyManager : NetworkBehaviour
     }
 
     [ClientRpc]
-    private void PlayerInfoUpdateClientRPC(ulong ClientId, PlayerInfo info)
+    private void PlayerInfoUpdateClientRPC(ulong ClientId, bool newClient, PlayerInfo info)
     {
         players[ClientId] = info;
-        LobbyManager.PlayerJoined?.Invoke(ClientId);
+        if(newClient) LobbyManager.PlayerJoined?.Invoke(ClientId);
         LobbyManager.lobbyUpdate?.Invoke();
     }
 
@@ -127,7 +128,7 @@ public class LobbyManager : NetworkBehaviour
 
         // check player info here
         
-        PlayerInfoUpdateClientRPC(rpcParams.Receive.SenderClientId, info);
+        PlayerInfoUpdateClientRPC(rpcParams.Receive.SenderClientId, false, info);
     }
 
     private void ClientDisconnected(ulong ClientId)

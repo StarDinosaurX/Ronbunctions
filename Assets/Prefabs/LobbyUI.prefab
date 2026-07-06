@@ -2472,7 +2472,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1782957330756044948, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
         m_TargetAssemblyTypeName: RelayManager, Assembly-CSharp
         m_MethodName: LeaveRelay
         m_Mode: 6
@@ -3216,7 +3216,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &580322047788947428
 RectTransform:
   m_ObjectHideFlags: 0

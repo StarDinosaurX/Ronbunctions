@@ -346,30 +346,11 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1803087656
       objectReference: {fileID: 0}
-    - target: {fileID: 7870047202414533343, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
-      propertyPath: SceneMigrationSynchronization
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7870047202414533343, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 1290309736
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
---- !u!114 &1486233071025128291 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1782957330756044948, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
-  m_PrefabInstance: {fileID: 1486233071025128290}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3a4a38b2f1853847b48bf46649697ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RelayManager
 --- !u!1001 &2607847029275256536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -438,10 +419,6 @@ PrefabInstance:
     - target: {fileID: 2333149977113005882, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
       propertyPath: m_Name
       value: LobbyUI
-      objectReference: {fileID: 0}
-    - target: {fileID: 6804455553721188982, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6936012877068278687, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
       propertyPath: m_Pivot.x
@@ -523,10 +500,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7266573274169710324, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1486233071025128291}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -19,6 +19,7 @@ public class PlayerStats : NetworkBehaviour
         LobbyManager.lobbyUpdate += UpdateName;
 
         UpdateName();
+        UpdatePoints();
     }
 
     public void AddPoints(int pts)
@@ -26,9 +27,9 @@ public class PlayerStats : NetworkBehaviour
         if (IsHost) currentPoints.Value += pts;
     }
 
-    private void UpdatePoints(int prev, int curr)
+    private void UpdatePoints(int prev = 0, int curr = 0)
     {
-        points.text = "" + curr + " Points";
+        points.text = "" + currentPoints.Value + " Points";
     }
 
     private void UpdateName()
