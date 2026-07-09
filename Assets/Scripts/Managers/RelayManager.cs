@@ -7,6 +7,7 @@ using Unity.Services.Core;
 using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class RelayManager : NetworkBehaviour
 {
@@ -22,6 +23,7 @@ public class RelayManager : NetworkBehaviour
     private const int LOBBY_MAX = 8; // max number of players who can join the lobby
     private const string PROTOCOL_TYPE = "wss"; // networking
 
+    private const string DEFAULT_SCENE = "Management";
 
     // ensure singeton
     private void Awake()
@@ -104,12 +106,16 @@ public class RelayManager : NetworkBehaviour
 
     public static void LeaveRelay(bool isTrue = true)
     {
+        Debug.Log("leaving the relay");
+
         // send signal
         RelayManager.leftLobby?.Invoke();
 
         // shut down client
         NetworkManager.Singleton.Shutdown();
         Instance.joinCode = null;
+
+        SceneManager.LoadScene(DEFAULT_SCENE);
     }
 
 

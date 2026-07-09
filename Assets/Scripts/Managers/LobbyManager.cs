@@ -24,6 +24,10 @@ public class LobbyManager : NetworkBehaviour
 
     public static event Action lobbyUpdate;
 
+    public static event Action<ulong> PlayerJoined;
+    public static event Action<ulong> PlayerDisconected;
+
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -39,10 +43,7 @@ public class LobbyManager : NetworkBehaviour
         NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
         NetworkManager.Singleton.OnClientDisconnectCallback += ClientDisconnected;
 
-        NetworkManager.Singleton.OnServerStarted += () =>
-        {
-            NetworkManager.Singleton.OnServerStopped += RelayManager.LeaveRelay;
-        };
+        GameManager.SceneChange += HostOnlyUIUpdate;
 
         RelayManager.joinedLobby += () =>
         {
@@ -50,7 +51,9 @@ public class LobbyManager : NetworkBehaviour
             {
                 NetworkManager.Singleton.OnClientConnectedCallback -= ClientConnected;
                 NetworkManager.Singleton.OnClientDisconnectCallback -= ClientDisconnected;
+                NetworkManager.Singleton.OnClientDisconnectCallback += ClientLeft;
             }
+            HostOnlyUIUpdate();
         };
         RelayManager.leftLobby += () =>
         {
@@ -58,10 +61,11 @@ public class LobbyManager : NetworkBehaviour
             {
                 NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
                 NetworkManager.Singleton.OnClientDisconnectCallback += ClientDisconnected;
+                NetworkManager.Singleton.OnClientDisconnectCallback -= ClientLeft;
             }
-            NetworkManager.Singleton.OnServerStopped -= RelayManager.LeaveRelay;
             players = new();
             LobbyManager.lobbyUpdate?.Invoke();
+            HostOnlyUIUpdate();
         };
     }
 
@@ -93,7 +97,8 @@ public class LobbyManager : NetworkBehaviour
         RecieveHostInfoClientRPC(host, rpcParams);
 
         // update new client info for all clients
-        PlayerInfoUpdateClientRPC(ClientId, playerInfo);
+
+        PlayerInfoUpdateClientRPC(ClientId, true, playerInfo);
     }
 
     [ClientRpc]
@@ -105,13 +110,14 @@ public class LobbyManager : NetworkBehaviour
     [ClientRpc]
     private void RecieveHostInfoClientRPC(ulong HostId, ClientRpcParams rpcParams = default)
     {
-        host = host;
+        host = HostId;
     }
 
     [ClientRpc]
-    private void PlayerInfoUpdateClientRPC(ulong ClientId, PlayerInfo info)
+    private void PlayerInfoUpdateClientRPC(ulong ClientId, bool newClient, PlayerInfo info)
     {
         players[ClientId] = info;
+        if(newClient) LobbyManager.PlayerJoined?.Invoke(ClientId);
         LobbyManager.lobbyUpdate?.Invoke();
     }
 
@@ -122,12 +128,16 @@ public class LobbyManager : NetworkBehaviour
 
         // check player info here
         
-        PlayerInfoUpdateClientRPC(rpcParams.Receive.SenderClientId, info);
+        PlayerInfoUpdateClientRPC(rpcParams.Receive.SenderClientId, false, info);
     }
 
     private void ClientDisconnected(ulong ClientId)
     {
-        if (ClientId == NetworkManager.Singleton.LocalClientId) return;
+        if (ClientId == NetworkManager.Singleton.LocalClientId)
+        {
+            Debug.Log("I have disconnected");
+            return;
+        }
         Debug.Log("Connection ended with Id: " + ClientId);
         PlayerRemoveClientRPC(ClientId);
     }
@@ -135,7 +145,24 @@ public class LobbyManager : NetworkBehaviour
     [ClientRpc]
     private void PlayerRemoveClientRPC(ulong ClientId)
     {
+        LobbyManager.PlayerDisconected?.Invoke(ClientId);
         if (players.ContainsKey(ClientId)) players.Remove(ClientId);
         LobbyManager.lobbyUpdate?.Invoke();
+    }
+
+    private void ClientLeft(ulong ClientId)
+    {
+        if (ClientId == NetworkManager.Singleton.LocalClientId)
+        {
+            RelayManager.LeaveRelay();
+        }
+    }
+
+    public void HostOnlyUIUpdate()
+    {
+        foreach( GameObject obj in GameObject.FindGameObjectsWithTag("HostOnly"))
+        {
+            obj.SetActive(IsHost);
+        }
     }
 }

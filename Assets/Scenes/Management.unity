@@ -211,11 +211,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &672952179 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 762170310731794273, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-  m_PrefabInstance: {fileID: 3117705375449916242}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1235418865
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,30 +346,11 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1803087656
       objectReference: {fileID: 0}
-    - target: {fileID: 7870047202414533343, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
-      propertyPath: SceneMigrationSynchronization
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7870047202414533343, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 1290309736
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
---- !u!114 &1486233071025128291 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1782957330756044948, guid: c843ee243dcfe8744ab1a9abf1540aa6, type: 3}
-  m_PrefabInstance: {fileID: 1486233071025128290}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3a4a38b2f1853847b48bf46649697ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RelayManager
 --- !u!1001 &2607847029275256536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -444,10 +420,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: LobbyUI
       objectReference: {fileID: 0}
-    - target: {fileID: 2653325323934541830, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
-      value: 
-      objectReference: {fileID: 672952179}
     - target: {fileID: 6936012877068278687, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -528,10 +500,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7266573274169710324, guid: 73aa4890acad53f42aa4f78a786f6f79, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1486233071025128291}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
