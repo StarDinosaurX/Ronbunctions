@@ -449,32 +449,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game1System
   ShowTopMostFoldoutHeaderGroup: 1
-  statsPrefab: {fileID: 4550228721270251480, guid: 9c324dc660889304a93bf0e45160665f, type: 3}
-  content: {fileID: 740175579}
-  dartsPrefabs:
-  - {fileID: 2685488723205998201, guid: e1afcfb30c2849d4791a2258f76ea990, type: 3}
-  - {fileID: 7012100939211460181, guid: 36cc59916d506904c9c87c2e4a020f85, type: 3}
-  - {fileID: 4172539152011670423, guid: 6f9eedd932bb6b0409ce25a81f0c3954, type: 3}
-  - {fileID: 6090649639504538588, guid: 226bb7c019da1bd459b47c54490ac05e, type: 3}
-  - {fileID: 2918067661487999947, guid: 828a6caebc0a6ac4b9c5544c90fde0d4, type: 3}
-  dartsGrid: {fileID: 942193070}
-  Timer: {fileID: 1600366963}
-  time: 30
   StartedGame:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1588151628}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 364276167}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
@@ -498,6 +475,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1588151628}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 641321064}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
@@ -550,6 +539,17 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  statsPrefab: {fileID: 4550228721270251480, guid: 9c324dc660889304a93bf0e45160665f, type: 3}
+  content: {fileID: 740175579}
+  dartsPrefabs:
+  - {fileID: 2685488723205998201, guid: e1afcfb30c2849d4791a2258f76ea990, type: 3}
+  - {fileID: 7012100939211460181, guid: 36cc59916d506904c9c87c2e4a020f85, type: 3}
+  - {fileID: 4172539152011670423, guid: 6f9eedd932bb6b0409ce25a81f0c3954, type: 3}
+  - {fileID: 6090649639504538588, guid: 226bb7c019da1bd459b47c54490ac05e, type: 3}
+  - {fileID: 2918067661487999947, guid: 828a6caebc0a6ac4b9c5544c90fde0d4, type: 3}
+  dartsGrid: {fileID: 942193070}
+  Timer: {fileID: 1600366963}
+  time: 30
 --- !u!4 &225526480
 Transform:
   m_ObjectHideFlags: 0
@@ -3194,7 +3194,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 225526479}
         m_TargetAssemblyTypeName: Game1System, Assembly-CSharp
-        m_MethodName: StartGame
+        m_MethodName: BeginGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
