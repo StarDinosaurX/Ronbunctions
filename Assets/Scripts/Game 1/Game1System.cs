@@ -61,9 +61,9 @@ public class Game1System : NetworkBehaviour
 
         GameStartedClientRPC();
 
-        LobbyManager.PlayerJoined += HandleJoin; // HandleJoin gets called when a new player joins the game
+        NetworkManager.Singleton.OnClientConnectedCallback += HandleJoin; // HandleJoin gets called when a new player joins the game
 
-        LobbyManager.PlayerDisconected += HandleDisconect; // HandleDisconnect gets called when a player leaved the game
+        NetworkManager.Singleton.OnClientDisconnectCallback += HandleDisconect; // HandleDisconnect gets called when a player leaved the game
 
         SetupBtns();
 
@@ -142,7 +142,7 @@ public class Game1System : NetworkBehaviour
         foreach(ulong Client in playerStats.Keys)
         {
             int randnum = UnityEngine.Random.Range(0, dartsPrefabs.Count);
-            NetworkObject obj = SpwnObjForClient(dartsPrefabs[randnum], LobbyManager.Instance.host, dartsGrid);
+            NetworkObject obj = SpwnObjForClient(dartsPrefabs[randnum], LobbyManager.Instance.host.Value, dartsGrid);
             Choices.Add(i, obj);
             obj.GetComponent<Darts>().setIndex(i);
             i++;
@@ -155,7 +155,7 @@ public class Game1System : NetworkBehaviour
         foreach(ulong Client in playerChoice.Keys)
         {
             if (playerChoice[Client] == -1) continue;
-            Choices[playerChoice[Client]].GetComponent<Darts>().placeNameClientRPC(LobbyManager.Instance.players[Client].name);
+            Choices[playerChoice[Client]].GetComponent<Darts>().placeNameClientRPC(LobbyManager.Instance.players[Client].name.ToString());
             if (!pairedChoices.ContainsKey(playerChoice[Client]))
             {
                 pairedChoices.Add(playerChoice[Client], new());

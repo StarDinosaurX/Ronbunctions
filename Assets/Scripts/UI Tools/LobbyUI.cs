@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.Netcode;
 using Unity.Services.Authentication;
@@ -25,7 +26,7 @@ public class LobbyUI : MonoBehaviour
 
     private void Start()
     {
-        LobbyManager.lobbyUpdate += UpdateUI;
+        LobbyManager.Instance.players.OnDictionaryChanged += UpdateUI;
 
         RelayManager.joinedLobby += () =>
         {
@@ -41,9 +42,8 @@ public class LobbyUI : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void UpdateUI()
+    private void UpdateUI(NetworkDictionaryEvent<ulong, LobbyManager.PlayerInfo> changeEvent)
     {
-
         if (RelayManager.Instance.joinCode != null)
         {
             hostText.text = "Join Code: " + RelayManager.Instance.joinCode;
@@ -56,8 +56,13 @@ public class LobbyUI : MonoBehaviour
         foreach (ulong Id in LobbyManager.Instance.players.Keys)
         {
             playersText.text += LobbyManager.Instance.players[Id].name;
-            if (Id == LobbyManager.Instance.host) playersText.text += " (Host)";
+            if (Id == LobbyManager.Instance.host.Value) playersText.text += " (Host)";
             playersText.text += "\n";
+        }
+
+        foreach (GameObject obj in GameObject.FindGameObjectsWithTag("HostOnly"))
+        {
+            obj.SetActive(NetworkManager.Singleton.IsHost);
         }
 
     }

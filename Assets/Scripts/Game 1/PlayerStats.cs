@@ -16,7 +16,7 @@ public class PlayerStats : NetworkBehaviour
 
         currentPoints.OnValueChanged += UpdatePoints;
 
-        LobbyManager.lobbyUpdate += UpdateName;
+        LobbyManager.Instance.players.OnDictionaryChanged += UpdateName;
 
         UpdateName();
         UpdatePoints();
@@ -32,9 +32,9 @@ public class PlayerStats : NetworkBehaviour
         points.text = "" + currentPoints.Value + " Points";
     }
 
-    private void UpdateName()
+    private void UpdateName(NetworkDictionaryEvent<ulong, LobbyManager.PlayerInfo> changeEvent = default)
     {
         if (!LobbyManager.Instance.players.ContainsKey(OwnerClientId)) return;
-        nameText.text = LobbyManager.Instance.players[OwnerClientId].name;
+        nameText.text = LobbyManager.Instance.players[OwnerClientId].name.ToString();
     }
 }
