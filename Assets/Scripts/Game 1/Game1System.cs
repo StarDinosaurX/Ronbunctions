@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class Game1System : NetworkBehaviour
+public class Game1System : GameSystem
 {
 
     public static Game1System Instance;
@@ -26,9 +26,6 @@ public class Game1System : NetworkBehaviour
     [SerializeField] private NetworkTimer Timer;
 
     [SerializeField] private float time;
-
-    public UnityEvent StartedGame;
-    public UnityEvent EndedGame;
 
     private void Awake()
     {
@@ -52,18 +49,12 @@ public class Game1System : NetworkBehaviour
         time = newTime;
     }
 
-    public void StartGame()
+    public void BeginGame()
     {
 
         if (!IsHost) return; // any code after will only be run by the host of the game
 
-        InstantiatePlayers();
-
-        GameStartedClientRPC();
-
-        NetworkManager.Singleton.OnClientConnectedCallback += HandleJoin; // HandleJoin gets called when a new player joins the game
-
-        NetworkManager.Singleton.OnClientDisconnectCallback += HandleDisconect; // HandleDisconnect gets called when a player leaved the game
+        StartGame();
 
         SetupBtns();
 
@@ -93,13 +84,7 @@ public class Game1System : NetworkBehaviour
         Timer.StartTimer(true);
     }
 
-    [ClientRpc]
-    private void GameStartedClientRPC()
-    {
-        StartedGame.Invoke();
-    }
-
-    private void InstantiatePlayers()
+    protected override void InstantiatePlayers()
     {
         foreach(ulong ClientId in LobbyManager.Instance.players.Keys)
         {
@@ -107,15 +92,7 @@ public class Game1System : NetworkBehaviour
         }
     }
 
-    private NetworkObject SpwnObjForClient(GameObject prefab, ulong ClientId, GameObject parent)
-    {
-        Debug.Log("spawning object for client: " + ClientId);
-        NetworkObject obj = NetworkManager.Singleton.SpawnManager.InstantiateAndSpawn(prefab.GetComponent<NetworkObject>(), ClientId, true);
-        obj.TrySetParent(parent);
-        return obj;
-    }
-
-    private void HandleJoin(ulong ClientId)
+    protected override void HandleJoin(ulong ClientId)
     {
         Debug.Log("trying to handle a player joining");
         NetworkObject obj = SpwnObjForClient(statsPrefab, ClientId, content);
@@ -123,7 +100,7 @@ public class Game1System : NetworkBehaviour
         MakeChoice(ClientId, -1);
     }
 
-    private void HandleDisconect(ulong CliendId)
+    protected override void HandleDisconnect(ulong CliendId)
     {
         if (!playerStats.ContainsKey(CliendId)) return;
         Debug.Log("disconnecting player");
@@ -180,12 +157,6 @@ public class Game1System : NetworkBehaviour
         }
         GameEndedClientRPC();
         Timer.SetTimer(0.0f);
-    }
-
-    [ClientRpc]
-    private void GameEndedClientRPC()
-    {
-        EndedGame.Invoke();
     }
 
     new private void OnDestroy()
