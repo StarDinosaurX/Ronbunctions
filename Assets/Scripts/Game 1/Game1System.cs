@@ -84,14 +84,6 @@ public class Game1System : GameSystem
         Timer.StartTimer(true);
     }
 
-    protected override void InstantiatePlayers()
-    {
-        foreach(ulong ClientId in LobbyManager.Instance.players.Keys)
-        {
-            HandleJoin(ClientId);
-        }
-    }
-
     protected override void HandleJoin(ulong ClientId)
     {
         Debug.Log("trying to handle a player joining");

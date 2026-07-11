@@ -38,7 +38,13 @@ public abstract class GameSystem : NetworkBehaviour
         return obj;
     }
 
-    protected abstract void InstantiatePlayers(); // code to Instaniate every player at the start of the game
+    protected void InstantiatePlayers()
+    {
+        foreach(ulong ClientId in LobbyManager.Instance.players.Keys)
+        {
+            HandleJoin(ClientId);
+        }
+    }
 
     protected abstract void HandleJoin(ulong ClientId); // code to handle a new player joining the game
 
