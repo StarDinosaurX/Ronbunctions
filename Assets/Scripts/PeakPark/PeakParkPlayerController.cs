@@ -9,11 +9,23 @@ public class PeakParkPlayerController : NetworkBehaviour
     [SerializeField] private float jumpFactor;
 
     private new Rigidbody2D rigidbody2D;
+    private NetworkObject networkObject;
+    [SerializeField] private TriggerSignals standingDetection;
+
+    private bool canJump;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (!IsOwner) return;
+
         rigidbody2D = GetComponent<Rigidbody2D>();
+        networkObject = GetComponent<NetworkObject>();
+
+        canJump = true;
+
+        standingDetection.TriggerEnter += JumpOn;
+        standingDetection.TriggerExit += JumpOff;
     }
 
     // Update is called once per frame
@@ -27,7 +39,28 @@ public class PeakParkPlayerController : NetworkBehaviour
         if (Input.GetKey(KeyCode.D)) direction += speedFactor;
         rigidbody2D.linearVelocityX = direction;
 
-        if (Input.GetKeyDown(KeyCode.Space)) rigidbody2D.linearVelocityY = jumpFactor;
+        if (Input.GetKeyDown(KeyCode.Space) && canJump)
+        {
+            rigidbody2D.linearVelocityY = jumpFactor;
+        }
 
+    }
+
+    private void JumpOn(Collider2D collision)
+    {
+        if (collision.tag == "Player")
+        {
+            networkObject.TrySetParent(collision.gameObject);
+        }
+        canJump = true;
+    }
+
+    private void JumpOff(Collider2D collision)
+    {
+        if (collision.tag == "Player")
+        {
+            networkObject.TryRemoveParent();
+        }
+        canJump = false;
     }
 }
