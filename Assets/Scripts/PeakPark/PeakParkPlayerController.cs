@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Mono.Cecil.Cil;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -12,11 +14,15 @@ public class PeakParkPlayerController : NetworkBehaviour
     private NetworkObject networkObject;
     [SerializeField] private TriggerSignals standingDetection;
 
+    private List<GameObject> playersTop;
+
     private bool canJump;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playersTop = new();
+
         if (!IsOwner) return;
 
         rigidbody2D = GetComponent<Rigidbody2D>();
@@ -48,18 +54,20 @@ public class PeakParkPlayerController : NetworkBehaviour
 
     private void JumpOn(Collider2D collision)
     {
-        if (collision.tag == "Player")
+        if (collision.TryGetComponent<NetworkObject>(out _))
         {
             networkObject.TrySetParent(collision.gameObject);
+            collision.GetComponent<PeakParkPlayerController>().playersTop.Add(gameObject);
         }
         canJump = true;
     }
 
     private void JumpOff(Collider2D collision)
     {
-        if (collision.tag == "Player")
+        if (collision.TryGetComponent<NetworkObject>(out _))
         {
             networkObject.TryRemoveParent();
+            collision.GetComponent<PeakParkPlayerController>().playersTop.Remove(gameObject);
         }
         canJump = false;
     }
