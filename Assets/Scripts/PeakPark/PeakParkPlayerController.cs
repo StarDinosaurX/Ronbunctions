@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Mono.Cecil.Cil;
 using Unity.Netcode;
@@ -18,20 +19,26 @@ public class PeakParkPlayerController : NetworkBehaviour
 
     private bool canJump;
 
+    public event Action playersTopChanged;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         playersTop = new();
 
-        if (!IsOwner) return;
+        if (IsOwner)
+        {
+            rigidbody2D = GetComponent<Rigidbody2D>();
+            networkObject = GetComponent<NetworkObject>();
 
-        rigidbody2D = GetComponent<Rigidbody2D>();
-        networkObject = GetComponent<NetworkObject>();
+            canJump = true;
 
-        canJump = true;
+            standingDetection.TriggerEnter += JumpOn;
+            standingDetection.TriggerExit += JumpOff;
+        }
 
-        standingDetection.TriggerEnter += JumpOn;
-        standingDetection.TriggerExit += JumpOff;
+        standingDetection.TriggerEnter += AddPlayersTop;
+        standingDetection.TriggerExit += RemovePlayersTop;
     }
 
     // Update is called once per frame
@@ -57,9 +64,18 @@ public class PeakParkPlayerController : NetworkBehaviour
         if (collision.TryGetComponent<NetworkObject>(out _))
         {
             networkObject.TrySetParent(collision.gameObject);
-            collision.GetComponent<PeakParkPlayerController>().playersTop.Add(gameObject);
         }
         canJump = true;
+    }
+
+    private void AddPlayersTop(Collider2D collision)
+    {
+            PeakParkPlayerController controller;
+            if (collision.TryGetComponent<PeakParkPlayerController>(out controller))
+            {
+                controller.playersTop.Add(gameObject);
+                controller.playersTopChanged?.Invoke();
+            }
     }
 
     private void JumpOff(Collider2D collision)
@@ -67,8 +83,22 @@ public class PeakParkPlayerController : NetworkBehaviour
         if (collision.TryGetComponent<NetworkObject>(out _))
         {
             networkObject.TryRemoveParent();
-            collision.GetComponent<PeakParkPlayerController>().playersTop.Remove(gameObject);
         }
         canJump = false;
+    }
+
+    private void RemovePlayersTop(Collider2D collision)
+    {
+            PeakParkPlayerController controller;
+            if (collision.TryGetComponent<PeakParkPlayerController>(out controller))
+            {
+                controller.playersTop.Remove(gameObject);
+                controller.playersTopChanged?.Invoke();           
+            }
+    }
+
+    public int PlayersOnTop()
+    {
+        return playersTop.Count;
     }
 }

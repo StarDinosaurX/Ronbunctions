@@ -3,6 +3,8 @@ using TMPro;
 using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
+using System;
+using System.Collections.Generic;
 
 public class MultiPersonPlatform : NetworkBehaviour
 {
@@ -22,12 +24,15 @@ public class MultiPersonPlatform : NetworkBehaviour
 
     [SerializeField] private TMP_Text display;
 
+    private List<PeakParkPlayerController> currentlyOnTop;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         originalPos = transform.position;
         movePos = targetObj.transform.position;
+        currentlyOnTop = new();
         UpdateVisual();
     }
 
@@ -62,6 +67,21 @@ public class MultiPersonPlatform : NetworkBehaviour
 
     private void OnTransformChildrenChanged()
     {
+        foreach (PeakParkPlayerController player in currentlyOnTop)
+        {
+            player.playersTopChanged -= UpdateCount;
+        }
+        currentlyOnTop.Clear();
+        UpdateCount();
+        foreach (var controller in transform.GetComponentsInChildren<PeakParkPlayerController>())
+        {
+            currentlyOnTop.Add(controller);
+            controller.playersTopChanged += UpdateCount;
+        }
+    }
+
+    public void UpdateCount()
+    {
         if (!IsHost) return;
 
         currentCount = GetComponentsInChildren<PeakParkPlayerController>().Length;
@@ -89,6 +109,12 @@ public class MultiPersonPlatform : NetworkBehaviour
     private void UpdateVisual()
     {
         int i = LobbyManager.Instance.players.Count - currentCount - numBelowPlayerCount;
-        display.text = i.ToString();
+        UpdateVisualClientRPC(i);
+    }
+
+    [ClientRpc]
+    private void UpdateVisualClientRPC(int num)
+    {
+        display.text = num.ToString();
     }
 }
