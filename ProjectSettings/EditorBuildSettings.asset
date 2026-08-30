@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Game 1.unity
     guid: 503dd41ba826ca947a211eaf5373a229
+  - enabled: 1
+    path: Assets/Scenes/PeakPark.unity
+    guid: a9b235f2b53a1af4093ea02ccf3aad0e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
