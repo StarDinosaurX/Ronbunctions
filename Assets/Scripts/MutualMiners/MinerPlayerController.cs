@@ -12,7 +12,6 @@ public class MinerPlayerController : NetworkBehaviour
     void Start()
     {
         if (!IsOwner) return;
-
         rigidbody = GetComponent<Rigidbody2D>();
     }
 
