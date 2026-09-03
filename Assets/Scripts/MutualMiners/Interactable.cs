@@ -1,8 +1,14 @@
+using Unity.Netcode;
 using UnityEngine;
 
-public abstract class Interactable : MonoBehaviour
+public abstract class Interactable : NetworkBehaviour
 {
-    public abstract void ToggleVisual(bool active);
+    [SerializeField] private GameObject visual;
 
-    public abstract float UseInteractive(); // returns delay time
+    public void ToggleVisual(bool active)
+    {
+        visual.SetActive(active);
+    }
+
+    public abstract float UseInteractive(GameObject user); // returns delay time
 }

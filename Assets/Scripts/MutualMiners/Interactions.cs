@@ -35,7 +35,7 @@ public class Interactions : NetworkBehaviour
             nearest.ToggleVisual(true);
             if (Input.GetKeyDown(KeyCode.E))
             {
-                nearest.UseInteractive();
+                nearest.UseInteractive(gameObject);
             }
         }
 
