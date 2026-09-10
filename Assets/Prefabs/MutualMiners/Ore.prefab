@@ -489,5 +489,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MiningNode
   ShowTopMostFoldoutHeaderGroup: 1
   visual: {fileID: 3763522406695262203}
+  Delay: 1
   RescourcePrefab: {fileID: 7385907825016735390, guid: c2415d562e326f24cb4190a1b3469ffc, type: 3}
   RescourceSpawnOffset: {x: 0, y: 2, z: 0}

@@ -5,7 +5,10 @@ using UnityEngine;
 
 public class Interactions : NetworkBehaviour
 {
+
     private List<Interactable> nearby;
+
+    private Interactable held = null;
 
     private void Start()
     {
@@ -14,10 +17,24 @@ public class Interactions : NetworkBehaviour
 
     private void Update()
     {
-        Interactable nearest = null;
         foreach (Interactable obj in nearby)
         {
             obj.ToggleVisual(false);
+        }
+
+        if (held != null)
+        {
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                held.UseInteractive();
+                held = null;
+            }
+            return;
+        }
+
+        Interactable nearest = null;
+        foreach (Interactable obj in nearby)
+        {
             if (nearest == null)
             {
                 nearest = obj;
@@ -30,12 +47,17 @@ public class Interactions : NetworkBehaviour
                 }
             }
         }
+
         if (nearest != null)
         {
             nearest.ToggleVisual(true);
             if (Input.GetKeyDown(KeyCode.E))
             {
-                nearest.UseInteractive(gameObject);
+                float time = nearest.UseInteractive();
+                if (time < 0.0)
+                {
+                    held = nearest;
+                }
             }
         }
 

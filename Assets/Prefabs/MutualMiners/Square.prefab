@@ -324,6 +324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Resource
   ShowTopMostFoldoutHeaderGroup: 1
   visual: {fileID: 1738517753417251745}
+  Delay: -1
   networkObject: {fileID: 4384993411918082043}
   HoldingPos: {x: 0, y: 1, z: 0}
 --- !u!1 &7385907825016735390
