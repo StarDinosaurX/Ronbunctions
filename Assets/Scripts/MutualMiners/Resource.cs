@@ -23,7 +23,7 @@ public class Resource : Interactable
         if (isHeld)
         {
             isHeld = false;
-            //collider.enabled = true;
+            collider.enabled = true;
             networkObject.TryRemoveParent();
             //Debug.Log("removing parent");
 
@@ -32,7 +32,7 @@ public class Resource : Interactable
         else
         {
             isHeld = true;
-            //collider.enabled = false; 
+            collider.enabled = false; 
             networkObject.TrySetParent(MutualMinersSystems.instance.players[rpcParams.Receive.SenderClientId]);
             //Debug.Log("setting parent");
 
