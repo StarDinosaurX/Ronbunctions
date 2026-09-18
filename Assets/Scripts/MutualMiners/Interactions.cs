@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 
 public class Interactions : NetworkBehaviour
@@ -8,8 +9,11 @@ public class Interactions : NetworkBehaviour
 
     private List<Interactable> nearby;
     [SerializeField] private MinerPlayerController playerController;
+    [SerializeField] private NetworkTransform networkTransform;
 
     private Interactable held = null;
+
+    private float timer;
 
     private void Start()
     {
@@ -23,6 +27,13 @@ public class Interactions : NetworkBehaviour
             obj.ToggleVisual(false);
         }
 
+        if (timer > 0)
+        {
+            timer -= Time.deltaTime;
+            return;
+        }
+
+
         if (held != null)
         {
             if (Input.GetKeyDown(KeyCode.E))
@@ -35,6 +46,7 @@ public class Interactions : NetworkBehaviour
             if (held is Vehicle)
             {
                 playerController.canMove = false;
+                transform.parent.localPosition = held.transform.localPosition;
 
                 Vehicle.Controlls controlls = new();
 
@@ -70,10 +82,14 @@ public class Interactions : NetworkBehaviour
             if (Input.GetKeyDown(KeyCode.E))
             {
                 float time = nearest.UseInteractive();
-                if (time < 0.0)
+                if (time <= 0.0)
                 {
                     held = nearest;
+                } else
+                {
+                    timer = time;
                 }
+
             }
         }
 

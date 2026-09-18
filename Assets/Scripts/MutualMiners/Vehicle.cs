@@ -22,12 +22,7 @@ public abstract class Vehicle : Interactable
 
     [SerializeField] private NetworkObject vehicleNetwork;
     private NetworkObject user = null;
-    private new Collider2D collider;
-
-    private void Start()
-    {
-        collider = GetComponent<Collider2D>();
-    }
+    private new Collider2D collider = null;
 
     protected override void UseInteractiveServerSide(RpcParams rpcParams = default)
     {
@@ -36,11 +31,20 @@ public abstract class Vehicle : Interactable
             user = MutualMinersSystems.instance.players[rpcParams.Receive.SenderClientId];
             user.TrySetParent(vehicleNetwork);
             user.gameObject.transform.localPosition = gameObject.transform.localPosition;
+            if (collider == null)
+            {
+                collider = GetComponent<Collider2D>();
+            }
             collider.enabled = false;
+            
         } else
         {
             user.TryRemoveParent();
             user = null;
+            if (collider == null)
+            {
+                collider = GetComponent<Collider2D>();
+            }
             collider.enabled = true;
         }
     }

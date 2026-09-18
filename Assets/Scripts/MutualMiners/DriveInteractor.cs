@@ -4,7 +4,7 @@ using UnityEngine;
 public class DriveInteractor : Vehicle
 {
     [SerializeField] private GameObject vehicle;
-    private Rigidbody2D rigidbody;
+    private new Rigidbody2D rigidbody;
 
     [SerializeField] private float speedFactor;
 
