@@ -7,6 +7,7 @@ public class Interactions : NetworkBehaviour
 {
 
     private List<Interactable> nearby;
+    [SerializeField] private MinerPlayerController playerController;
 
     private Interactable held = null;
 
@@ -27,7 +28,22 @@ public class Interactions : NetworkBehaviour
             if (Input.GetKeyDown(KeyCode.E))
             {
                 held.UseInteractive();
+                playerController.canMove = true;
                 held = null;
+                return;
+            }
+            if (held is Vehicle)
+            {
+                playerController.canMove = false;
+
+                Vehicle.Controlls controlls = new();
+
+                if (Input.GetKey(KeyCode.A)) controlls.left = true;
+                if (Input.GetKey(KeyCode.D)) controlls.right = true;
+                if (Input.GetKey(KeyCode.W)) controlls.up = true;
+                if (Input.GetKey(KeyCode.S)) controlls.down = true;
+
+                ((Vehicle)held).UseServerRPC(controlls);
             }
             return;
         }

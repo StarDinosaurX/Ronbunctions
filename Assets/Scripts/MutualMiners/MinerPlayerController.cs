@@ -4,7 +4,7 @@ using UnityEngine;
 public class MinerPlayerController : NetworkBehaviour
 {
     [SerializeField] private float speedFactor;
-    private bool canMove = true;
+    public bool canMove = true;
 
     private new Rigidbody2D rigidbody;
 
@@ -32,4 +32,6 @@ public class MinerPlayerController : NetworkBehaviour
             rigidbody.MovePosition(rigidbody.position + movement.normalized * speedFactor * Time.deltaTime);
         }
     }
+
+
 }

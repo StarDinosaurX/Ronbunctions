@@ -82,6 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactions
   ShowTopMostFoldoutHeaderGroup: 1
+  playerController: {fileID: 8939175487102321493}
 --- !u!1 &8243447105517426584
 GameObject:
   m_ObjectHideFlags: 0
@@ -191,7 +192,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1623229859
+  GlobalObjectIdHash: 3799521006
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -337,3 +338,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinerPlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   speedFactor: 20
+  canMove: 1
